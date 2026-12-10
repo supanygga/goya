@@ -116,7 +116,7 @@ func TestREPL(t *testing.T) {
 	assert.Equal(t, wantErr, stderr.String(), "stderr")
 }
 
-// TestREPLCommands: a line starting with ':' is a command, not code, and never enters the replayed session.
+// TestREPLCommands: a line starting with ':' is a command, not code, and never enters the history.
 func TestREPLCommands(t *testing.T) {
 	file := filepath.Join(t.TempDir(), "funcs.goya")
 	session := []string{
@@ -173,8 +173,7 @@ func TestREPLCommands(t *testing.T) {
 	assert.Equal(t, "func sq(n int) int { return n }\n\nfunc cube(n int) int { return n * sq(n) }\n", string(exported))
 }
 
-// TestREPLInput: readln takes the next line typed, and a replay gets it from the tape instead of reading again —
-// otherwise `x := 1` would be read as input.
+// TestREPLInput: readln takes the next line typed; later inputs don't read it again.
 func TestREPLInput(t *testing.T) {
 	session := strings.Join([]string{
 		`name := readln()`,
@@ -195,6 +194,30 @@ func TestREPLInput(t *testing.T) {
 	runREPL(strings.NewReader(session), &stdout, &stderr)
 	assert.Equal(t, want, stdout.String(), "stdout")
 	assert.Equal(t, "Error: runtime error: read past end of input\n", stderr.String(), "stderr")
+}
+
+// TestREPLFailedInput: an input that fails is dropped whole: what it declared is gone, and what it changed gets
+// its old value back.
+func TestREPLFailedInput(t *testing.T) {
+	session := []string{
+		`x := 1`,
+		`s := []int{1, 2}`,
+		`func inc() { x = x + 1 }`, // changes x from an earlier input's Env
+		`x = 2; s[0] = 9; inc(); y := 3; fail("boom")`,
+		`x`,
+		`s`,
+		`y`,
+	}
+	want := banner + "\n" +
+		">>> >>> >>> >>> " + // x, s, inc, the failed input
+		">>> 1\n" +
+		">>> [1 2]\n" +
+		">>> " + // y
+		">>> \n"
+	var stdout, stderr strings.Builder
+	runREPL(strings.NewReader(strings.Join(session, "\n")), &stdout, &stderr)
+	assert.Equal(t, want, stdout.String(), "stdout")
+	assert.Equal(t, "Error: boom\nError: undefined: y\n", stderr.String(), "stderr")
 }
 
 // TestREPLMultiLineError: in an input of several lines, an error keeps its line, counted within the input.

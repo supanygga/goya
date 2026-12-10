@@ -1,5 +1,7 @@
 package interp
 
+import "maps"
+
 // Env holds runtime values by name; one per {} plus one per call, linked to the enclosing one.
 // Values are plain Go values: int64, int32 (rune), bool, []rune (string), []any (slice),
 // *Function, *Builtin, or nil (zero func). Strings and slices are never changed in place.
@@ -32,6 +34,23 @@ func (e *Env) Assign(name string, v any) {
 		}
 	}
 	panic("interpreter bug: assignment to undeclared " + name)
+}
+
+// A shallow copy is enough: values never change in place.
+func (e *Env) snapshot() (restore func()) {
+	type saved struct {
+		env  *Env
+		vars map[string]any
+	}
+	var all []saved
+	for env := e; env != nil; env = env.parent {
+		all = append(all, saved{env, maps.Clone(env.vars)})
+	}
+	return func() {
+		for _, s := range all {
+			s.env.vars = s.vars
+		}
+	}
 }
 
 // copy returns a sibling Env with copies of this one's variables.

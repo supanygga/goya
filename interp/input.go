@@ -6,8 +6,7 @@ import (
 	"strings"
 )
 
-// Input is what readln, eof and getchar read from. Reading goes through calls rather than an io.Reader
-// so the REPL can record each result and give it back on a replay (see cmd/goya).
+// Input is what readln, eof and getchar read from.
 type Input interface {
 	ReadLine() (line string, ok bool) // a line without its "\n" or "\r\n"; ok is false at the end of input
 	ReadChar() (r rune, ok bool)      // "\r\n" reads as '\n', like C's text mode; ok is false at the end

@@ -121,7 +121,7 @@ func main() {
   4. [Checker](docs/diagrams/04-checker.md): scopes, types, switch, missing returns, and what it records for the interpreter.
   5. [Interpreter](docs/diagrams/05-interpreter.md): environments, values, calls, switch, limits and runtime errors.
   6. [Go bridge](docs/diagrams/06-go-bridge.md): how Go values become goya values and back, and concurrent calls.
-  7. [REPL](docs/diagrams/07-repl.md): replaying the session, the input tape, the commands.
+  7. [REPL](docs/diagrams/07-repl.md): checking the session, running one input, undoing a failed one, the commands.
 
 ## License
 

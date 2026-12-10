@@ -37,12 +37,41 @@ func New(prog *ast.Program, info *checker.Info, out io.Writer, input Input) *Int
 // The caller guarantees the name exists and the arguments fit. A runtime error is returned as *errs.Error.
 //
 // Inside this package a runtime error is a panic (see fail): it has to leave any number of nested
-// calls at once. This is the only place that recovers it. Any other panic is an interpreter bug and goes on.
+// calls at once. Only protect recovers it.
 func (in *Interp) Call(name string, args []any) (result any, err error) {
 	fn, ok := in.globals.Get(name)
 	if !ok {
 		panic("interpreter bug: no function " + name)
 	}
+	c := *in // its own depth and steps, so calls may run concurrently
+	err = protect(func() { result = c.call(fn, args, 0) })
+	return result, err
+}
+
+// Exec runs stmts in a new Env inside env (nil: the globals) and returns it, for the next statements to run in.
+// info must cover the functions stmts reach, earlier ones too. On failure the variables get their old values.
+func (in *Interp) Exec(stmts []ast.Stmt, env *Env, info *checker.Info) (*Env, error) {
+	if env == nil {
+		env = in.globals
+	}
+	restore := env.snapshot()
+	inner := NewEnv(env)
+	c := *in
+	c.info = info
+	if err := protect(func() { c.execStmts(stmts, inner) }); err != nil {
+		restore()
+		return nil, err
+	}
+	return inner, nil
+}
+
+// fail raises a runtime error; protect recovers it.
+func fail(line int, format string, args ...any) {
+	panic(errs.New(line, format, args...))
+}
+
+// protect: any other panic is an interpreter bug and goes on.
+func protect(f func()) (err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			e, ok := r.(*errs.Error)
@@ -52,13 +81,8 @@ func (in *Interp) Call(name string, args []any) (result any, err error) {
 			err = e
 		}
 	}()
-	c := *in // its own depth and steps, so calls may run concurrently
-	return c.call(fn, args, 0), nil
-}
-
-// fail raises a runtime error; Call recovers it.
-func fail(line int, format string, args ...any) {
-	panic(errs.New(line, format, args...))
+	f()
+	return nil
 }
 
 // typeOf is the static type of the value eval returns for e: an implicit conversion counts.

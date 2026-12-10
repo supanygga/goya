@@ -21,11 +21,14 @@ type ctrl struct {
 	value any // for ctrlReturn; nil for a bare return
 }
 
-// execBlock runs statements in a new Env until one of them leaves abnormally.
 func (in *Interp) execBlock(b *ast.BlockStmt, env *Env) ctrl {
-	inner := NewEnv(env)
-	for _, s := range b.Stmts {
-		if c := in.exec(s, inner); c.kind != ctrlNormal {
+	return in.execStmts(b.Stmts, NewEnv(env))
+}
+
+// execStmts runs statements in env until one of them leaves abnormally.
+func (in *Interp) execStmts(stmts []ast.Stmt, env *Env) ctrl {
+	for _, s := range stmts {
+		if c := in.exec(s, env); c.kind != ctrlNormal {
 			return c
 		}
 	}
