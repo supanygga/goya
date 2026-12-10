@@ -46,7 +46,7 @@ const (
 // A function declaration becomes a variable holding a function: `func f(…) R {…}` is `var f func(…) R;
 // f = func(…) R {…}`. So declaring f again shadows the old f, and earlier inputs keep calling the old one.
 type repl struct {
-	history []entry // every input that succeeded
+	history []entry      // every input that succeeded
 	shown   int          // bytes of program output shown so far: a replay skips them
 	stdin   interp.Input // the REPL's lines and the program's input alike: `readln()` takes the next line typed
 	tape    *tape
