@@ -1,0 +1,5 @@
+func main() {
+    println(len(5));
+}
+
+// Error: line 2: invalid argument: len of int (want a string or a slice)

@@ -1,0 +1,42 @@
+// Variables: `var name type = value`, `var name type` (zero value) or `name := value`.
+// Every {} is a scope: inner names shadow outer ones, assignment reaches the nearest one.
+
+func main() {
+    var n int
+    var b bool
+    var s string
+    printf("%d %t %q\n", n, b, s)
+
+    x := 5
+    word := "a"
+    ok := x > 3
+    printf("%d %s %t\n", x, word, ok)
+
+    var y int = 1
+    {
+        var y int = 2
+        println(y)
+        y = 3
+    }
+    println(y)
+
+    if true {
+        y = 4
+    }
+    println(y)
+
+    if true {
+        x := 100
+        println(x)
+    }
+    println(x)
+}
+
+// Output:
+// 0 false ""
+// 5 a true
+// 2
+// 1
+// 4
+// 100
+// 5

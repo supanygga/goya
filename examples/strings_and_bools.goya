@@ -1,0 +1,24 @@
+// Strings: + concatenates, == != < <= > >= compare (rune by rune, like Go). Escapes: \n \\ \".
+// Bools: ! && || (short-circuit), == and !=.
+
+func boom() bool {
+    println("boom")
+    return true
+}
+
+func main() {
+    printf("%s %t %t\n", "a" + "b", "a" == "a", "a" != "a")
+    printf("%t %t\n", !true, 1 < 2 && 2 < 3)
+    println("a\"b\\c")
+    printf("%t %t %t\n", "ab" < "abc", "b" <= "a", "café" > "cafe")  // é comes after e in Unicode
+
+    // boom() is never called: the left side already decides the result.
+    printf("%t %t\n", false && boom(), true || boom())
+}
+
+// Output:
+// ab true false
+// false true
+// a"b\c
+// true false true
+// false true

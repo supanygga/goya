@@ -1,0 +1,6 @@
+func main() {
+    s := "abc";
+    s[0:1] = "x";
+}
+
+// Error: line 3: cannot assign to this expression: only a variable or an element x[i] can be assigned

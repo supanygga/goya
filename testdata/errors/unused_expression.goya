@@ -1,0 +1,5 @@
+func main() {
+    1 + 2;
+}
+
+// Error: line 2: expression is not used: only a call can be a statement

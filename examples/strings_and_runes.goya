@@ -1,0 +1,57 @@
+// A string is an array of runes (characters) you can change: s[i] reads a rune, s[i] = r writes one,
+// len(s) counts runes, not bytes ("café" is 4 runes, 5 bytes). rune and int convert into each other
+// implicitly, like in C: a rune is an int in expressions, and an int stored into a rune becomes that character.
+
+// upper changes s in place: ASCII letters only (the builtin toupper handles any letter).
+// s is the function's own copy: the caller's string doesn't change.
+func upper(s string) string {
+    for i := 0; i < len(s); i = i + 1 {
+        c := s[i]
+        if c >= 'a' && c <= 'z' {
+            s[i] = c - 'a' + 'A'
+        }
+    }
+    return s
+}
+
+func count(s string, c rune) int {
+    n := 0
+    for i := 0; i < len(s); i = i + 1 {
+        if s[i] == c {
+            n = n + 1
+        }
+    }
+    return n
+}
+
+func main() {
+    s := "café"
+    println(len(s), " ", s[3])         // a rune prints as a number, like in C
+    printf("%c %d\n", s[1], s[1])      // %c prints it as a character
+
+    t := s                             // a copy: changing t leaves s alone
+    t[0] = 'C'
+    println(s, " ", t)
+
+    println(upper("Hi, there!"), " ", count("banana", 'a'))
+
+    c := s[3] + 1                      // rune + int is an int
+    var r rune = 233                   // an int stored into a rune: that character
+    printf("%d %c\n", c, r)
+
+    println(len("hello"), " ", len(""), " ", '\'' == 39)  // escapes: \n \\ \'
+
+    // Any script works the same way: one rune is one character.
+    println(len("мир"), " ", len("日本語"), " ", len("Ελλάδα"))
+    printf("%c %c %c\n", "日本語"[0], toupper('ж'), toupper("ελλάδα"[0]))
+}
+
+// Output:
+// 4 233
+// a 97
+// café Café
+// HI, THERE! 3
+// 234 é
+// 5 0 true
+// 3 3 6
+// 日 Ж Ε

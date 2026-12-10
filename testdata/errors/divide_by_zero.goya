@@ -1,0 +1,6 @@
+func main() {
+    z := 0;
+    println(1 / z);
+}
+
+// Error: line 3: runtime error: integer divide by zero

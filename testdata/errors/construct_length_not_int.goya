@@ -1,0 +1,6 @@
+func main() {
+    s := string("abc");
+}
+
+// string(r) is gone: a single argument is always the length. One rune as a string is string(1, r).
+// Error: line 2: cannot use value of type string as int value in length of string(...)

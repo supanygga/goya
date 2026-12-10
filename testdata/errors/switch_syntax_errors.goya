@@ -1,0 +1,13 @@
+func main() {
+    x := 1
+    switch x {
+    x = 2
+    1: println("one")
+    2
+    3, 4 5: println("?")
+    }
+}
+
+// Error: line 4: statement before the first case of a switch
+// Error: line 6: missing ':' after switch value
+// Error: line 7: switch values must end with ':' or ','

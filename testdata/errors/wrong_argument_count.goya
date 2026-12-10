@@ -1,0 +1,9 @@
+func f(a int) int {
+    return a;
+}
+
+func main() {
+    f(1, 2);
+}
+
+// Error: line 6: wrong number of arguments in call: have 2, want 1

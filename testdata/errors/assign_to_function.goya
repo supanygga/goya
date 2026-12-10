@@ -1,0 +1,8 @@
+func f() {
+}
+
+func main() {
+    f = f;
+}
+
+// Error: line 5: cannot assign to f (a function or builtin, not a variable)

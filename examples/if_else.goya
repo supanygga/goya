@@ -1,0 +1,18 @@
+// if / else if / else. The condition must be a bool; no parentheses needed.
+
+func sign(x int) string {
+    if x < 0 {
+        return "neg"
+    } else if x == 0 {
+        return "zero"
+    } else {
+        return "pos"
+    }
+}
+
+func main() {
+    printf("%s %s %s\n", sign(-5), sign(0), sign(3))
+}
+
+// Output:
+// neg zero pos

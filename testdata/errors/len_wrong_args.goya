@@ -1,0 +1,5 @@
+func main() {
+    println(len("a", "b"));
+}
+
+// Error: line 2: wrong number of arguments in call to len: have 2, want 1

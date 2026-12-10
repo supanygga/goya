@@ -1,0 +1,10 @@
+func main() {
+    println(readln())
+    println(readln())
+}
+
+// readln has no value for "nothing left": check eof() first.
+// Input:
+// the only line
+
+// Error: line 3: runtime error: read past end of input

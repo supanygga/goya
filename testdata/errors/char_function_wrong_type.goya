@@ -1,0 +1,6 @@
+func main() {
+    println(toupper("a"))
+}
+
+// The character functions take a rune ('a'), not a string ("a").
+// Error: line 2: cannot use value of type string as rune value in argument to toupper

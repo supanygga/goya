@@ -1,0 +1,21 @@
+func main() {
+    x := 1
+    switch x {
+    "one": println(1)
+    5..1:  println(2)
+    }
+    switch "s" {
+    "a".."z": println(3)
+    }
+    switch []int{1} {
+    }
+    switch {
+    1: println(4)
+    }
+}
+
+// Error: line 4: invalid case: mismatched types
+// Error: line 5: reversed range 5..1
+// Error: line 8: a range needs int or rune values
+// Error: line 10: cannot switch on a value of type
+// Error: line 13: non-boolean condition in switch case

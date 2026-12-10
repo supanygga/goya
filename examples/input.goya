@@ -1,0 +1,44 @@
+// Reading stdin: readln() reads a line, eof() tells whether there's more, atoi turns a string into a number.
+// getchar() reads one character and returns EOF at the end; putchar writes one. The character functions
+// (isdigit, isalpha, isspace, isupper, islower, toupper, tolower) work like C's, for any Unicode letter.
+// Run it with data on stdin: goya input.goya < data.txt. Here the `// Input:` block below is the data.
+
+func main() {
+    name := readln()
+    sum := 0
+    n := 0
+    for !eof() {
+        line := readln()
+        if line == "" {                // an empty line ends the numbers
+            break
+        }
+        sum = sum + atoi(line)
+        n = n + 1
+    }
+    printf("%s: %d numbers, sum %d\n", name, n, sum)
+
+    // The rest, character by character: written upper-cased, digits counted.
+    digits := 0
+    for c := getchar(); c != EOF; c = getchar() {
+        if isdigit(c) {
+            digits = digits + 1
+        }
+        putchar(toupper(c))
+    }
+    printf("digits: %d\n", digits)
+}
+
+// Input:
+// Ann
+// 10
+// -3
+// 25
+//
+// hello, café 42
+// line 2
+
+// Output:
+// Ann: 3 numbers, sum 32
+// HELLO, CAFÉ 42
+// LINE 2
+// digits: 3

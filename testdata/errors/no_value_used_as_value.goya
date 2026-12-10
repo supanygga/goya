@@ -1,0 +1,8 @@
+func f() {
+}
+
+func main() {
+    var x int = f();
+}
+
+// Error: line 5: function call (no value) used as value

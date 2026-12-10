@@ -1,0 +1,5 @@
+func notmain() {
+}
+
+// Line 0: the error belongs to the whole program.
+// Error: line 0: function main is undeclared

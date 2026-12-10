@@ -1,0 +1,5 @@
+func main() {
+    println(true + false);
+}
+
+// Error: line 2: invalid operation: operator + not defined on bool

@@ -1,0 +1,5 @@
+func main() {
+    xs := []int{1, "two", 3};
+}
+
+// Error: line 2: cannot use value of type string as int value in []int literal

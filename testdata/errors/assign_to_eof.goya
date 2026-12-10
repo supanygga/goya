@@ -1,0 +1,6 @@
+func main() {
+    EOF = 0
+}
+
+// EOF is predeclared, like the builtins: it can be shadowed (EOF := 0 is a new variable), not assigned.
+// Error: line 2: cannot assign to EOF (predeclared, not a variable)

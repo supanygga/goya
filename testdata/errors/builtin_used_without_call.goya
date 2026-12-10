@@ -1,0 +1,5 @@
+func main() {
+    var f func() = println;
+}
+
+// Error: line 2: println (built-in function) must be called

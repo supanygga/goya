@@ -1,0 +1,7 @@
+func main() {
+    xs := []int{1};
+    println(xs...);
+}
+
+// `...` exists only inside slice literals.
+// Error: line 3: expected ')', got '...'

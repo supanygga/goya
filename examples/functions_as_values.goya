@@ -1,0 +1,34 @@
+// Functions are values: store them in variables, pass them, return them.
+// A function type is written like in Go: func(int) int.
+
+func apply(f func(int) int, x int) int {
+    return f(x)
+}
+
+func twice(f func(int) int) func(int) int {
+    return func(x int) int {
+        return f(f(x))
+    }
+}
+
+func main() {
+    var double func(int) int = func(x int) int {
+        return x * 2
+    }
+    println(apply(double, 21))
+
+    quadruple := twice(double)
+    println(quadruple(5))
+
+    // A package function is a value too.
+    println(apply(inc, 1))
+}
+
+func inc(x int) int {
+    return x + 1
+}
+
+// Output:
+// 42
+// 20
+// 2

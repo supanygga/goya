@@ -1,0 +1,13 @@
+func main() {
+    x := 1 +;
+    y := (2;
+    println(x y);
+    var z int = "three";
+}
+
+// Every syntax error is reported, at most one per statement; the parser skips the rest of a broken
+// statement up to its ';'. The type error on line 5 isn't reported: after syntax errors, types aren't
+// checked, like in Go.
+// Error: line 2: unexpected ';', expected expression
+// Error: line 3: expected ')', got ';'
+// Error: line 4: expected ')', got identifier

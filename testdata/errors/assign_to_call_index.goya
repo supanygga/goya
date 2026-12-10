@@ -1,0 +1,9 @@
+func name() string {
+    return "abc";
+}
+
+func main() {
+    name()[0] = 'x';
+}
+
+// Error: line 6: x[i] can be assigned only when x is a variable

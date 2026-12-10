@@ -1,0 +1,10 @@
+func main() {
+    for i := 0; i < 3; var j int = 1 {
+    }
+    for i := 0; i < 3; break {
+    }
+}
+
+// `var` is allowed in init (unlike Go), but not in post; other statements in neither.
+// Error: line 2: cannot declare in post statement of for loop
+// Error: line 4: only an assignment, an expression, := or var is allowed in a for clause

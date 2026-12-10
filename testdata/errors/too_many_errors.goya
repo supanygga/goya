@@ -1,0 +1,26 @@
+func main() {
+    println(u);
+    println(u);
+    println(u);
+    println(u);
+    println(u);
+    println(u);
+    println(u);
+    println(u);
+    println(u);
+    println(u);
+    println(u);
+}
+
+// After 10 errors the rest are dropped, like in Go.
+// Error: line 2: undefined: u
+// Error: line 3: undefined: u
+// Error: line 4: undefined: u
+// Error: line 5: undefined: u
+// Error: line 6: undefined: u
+// Error: line 7: undefined: u
+// Error: line 8: undefined: u
+// Error: line 9: undefined: u
+// Error: line 10: undefined: u
+// Error: line 11: undefined: u
+// Error: line 12: too many errors

@@ -1,0 +1,6 @@
+func main() {
+    if 1 {
+    }
+}
+
+// Error: line 2: non-boolean condition

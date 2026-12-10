@@ -1,0 +1,7 @@
+func main() {
+    x := _
+    _ = 1
+}
+
+// Error: line 2: '_' is not a name: it can only be a switch default
+// Error: line 3: '_' is not a name: it can only be a switch default

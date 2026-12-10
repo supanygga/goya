@@ -1,0 +1,6 @@
+func main() {
+    s := "abc";
+    println(s[2:1]);
+}
+
+// Error: line 3: runtime error: slice bounds out of range [2:1] with length 3

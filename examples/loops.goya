@@ -1,0 +1,53 @@
+// for has three forms: `for init; cond; post {}`, `for cond {}` and `for {}`.
+// break and continue work as in Go. init may also be a `var` (Go doesn't allow that).
+
+func firstOver(limit int) int {
+    i := 0
+    for {
+        if i * i > limit {
+            return i
+        }
+        i = i + 1
+    }
+}
+
+func main() {
+    sum := 0
+    for i := 1; i <= 10; i = i + 1 {
+        sum = sum + i
+    }
+    println(sum)
+
+    n := 1
+    for n < 100 {
+        n = n * 2
+    }
+    println(n)
+
+    k := 0
+    for {
+        k = k + 1
+        if k % 2 == 0 {
+            continue
+        }
+        if k > 7 {
+            break
+        }
+        print(k, " ")
+    }
+    println()
+
+    println(firstOver(50))
+
+    for var c rune = 'a'; c <= 'e'; c = c + 1 {
+        printf("%c", c)
+    }
+    println()
+}
+
+// Output:
+// 55
+// 128
+// 1 3 5 7
+// 8
+// abcde

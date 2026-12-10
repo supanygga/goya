@@ -1,0 +1,13 @@
+func f() {
+}
+
+func main() {
+    y = missing()
+    f = "x" + 1
+}
+
+// The value is checked even when the target is wrong.
+// Error: line 5: undefined: y
+// Error: line 5: undefined: missing
+// Error: line 6: cannot assign to f (a function or builtin, not a variable)
+// Error: line 6: invalid operation: mismatched types string and int

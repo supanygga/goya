@@ -1,0 +1,5 @@
+func main() {
+    return 1;
+}
+
+// Error: line 2: too many return values: function has no result

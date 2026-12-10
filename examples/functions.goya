@@ -1,0 +1,28 @@
+// Functions: typed parameters, at most one result. Order of declaration doesn't matter,
+// so main can call fib before it is declared, and fib can call itself.
+
+func add(a int, b int) int {
+    return a + b
+}
+
+func greet(name string) {
+    println("Hello, ", name)
+}
+
+func main() {
+    println(add(1, 2))
+    greet("gopher")
+    println(fib(10))
+}
+
+func fib(n int) int {
+    if n < 2 {
+        return n
+    }
+    return fib(n - 1) + fib(n - 2)
+}
+
+// Output:
+// 3
+// Hello, gopher
+// 55

@@ -1,0 +1,5 @@
+func main() {
+    s := string(3, "ab");
+}
+
+// Error: line 2: cannot use value of type string as rune value in fill of string(n, x)

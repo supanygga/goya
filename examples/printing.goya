@@ -1,0 +1,24 @@
+// print and println write their arguments with nothing in between; println adds "\n".
+// printf formats C-style. sprint, sprintln and sprintf return the text instead of writing it.
+
+func main() {
+    print("a", 1, true)
+    print("b", "\n")
+    println("x", 2, false)
+    println()
+
+    printf("%5d|%-3s|%05d|%x|%X|%o|%c|%%\n", 42, "ab", 7, 255, 255, 8, 65)
+
+    a := sprint("n=", 5)
+    b := sprintln("x", true)
+    c := sprintf("%03d", 7)
+    print(a, "|", b, c, "\n")
+}
+
+// Output:
+// a1trueb
+// x2false
+//
+//    42|ab |00007|ff|FF|10|A|%
+// n=5|xtrue
+// 007

@@ -1,0 +1,9 @@
+func main() {
+    if true
+    {
+        println(1)
+    }
+}
+
+// Like Go: the newline after `true` ends the statement, so `{` has to be on the same line.
+// Error: line 2: expected '{', got newline

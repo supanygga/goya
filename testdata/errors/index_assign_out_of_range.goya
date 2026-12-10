@@ -1,0 +1,6 @@
+func main() {
+    s := "abc";
+    s[-1] = 'x';
+}
+
+// Error: line 3: runtime error: index out of range [-1] with length 3

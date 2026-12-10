@@ -1,0 +1,10 @@
+// rune and int values convert implicitly, but function types must still match exactly.
+func inc(n int) int {
+    return n + 1;
+}
+
+func main() {
+    var f func(rune) int = inc;
+}
+
+// Error: line 7: cannot use value of type func(int) int as func(rune) int value in variable declaration

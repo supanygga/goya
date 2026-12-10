@@ -1,0 +1,10 @@
+func main() {
+    c := 'a'
+    if !c {
+    }
+    println(c + "x")
+}
+
+// A rune operand is promoted to int, but messages name the type as written.
+// Error: line 3: invalid operation: operator ! not defined on rune
+// Error: line 5: invalid operation: mismatched types rune and string

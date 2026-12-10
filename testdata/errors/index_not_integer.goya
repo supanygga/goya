@@ -1,0 +1,6 @@
+func main() {
+    s := "abc";
+    println(s["a"]);
+}
+
+// Error: line 3: invalid index: type string, must be int or rune

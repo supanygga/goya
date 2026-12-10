@@ -1,0 +1,70 @@
+// switch: a case is its values and a ':'. No case keyword, no fallthrough, and _ is the default.
+
+// kind ends in a switch with _ where every case returns, so it needs no return after it.
+// Cases are tried top to bottom: 'a' is a vowel before it is a letter.
+func kind(c rune) string {
+    switch c {
+    'a', 'e', 'i',
+    'o', 'u':  return "vowel"
+    'a'..'z':  return "letter"
+    '0'..'9':  return "digit"
+    ' ', '\t': return "space"
+    _:         return "other"
+    }
+}
+
+// With no expression, the first true value wins.
+func grade(score int) string {
+    switch {
+    score >= 90: return "A"
+    score >= 75: return "B"
+    score >= 50: return "C"
+    _:           return "F"
+    }
+}
+
+func main() {
+    s := "ab 7\t?"
+    for i := 0; i < len(s); i = i + 1 {
+        print(kind(s[i]), " ")
+    }
+    println()
+    printf("a tab is rune %d\n", '\t')
+
+    println(grade(95), grade(80), grade(60), grade(10))
+
+    // break belongs to the enclosing for: a switch has none of its own.
+    for n := 1; n <= 100; n = n + 1 {
+        switch {
+        n > 15:      break
+        n % 15 == 0: print("FizzBuzz ")
+        n % 3 == 0:  print("Fizz ")
+        n % 5 == 0:  print("Buzz ")
+        _:           print(n, " ")
+        }
+    }
+    println()
+
+    // The expression is evaluated once: one readln per switch, not one per case.
+    for !eof() {
+        switch readln() {
+        "hi", "hello": println("greeting")
+        "bye":         println("farewell")
+        _:             println("?")
+        }
+    }
+}
+
+// Input:
+// hello
+// what
+// bye
+
+// Output:
+// vowel letter space digit space other
+// a tab is rune 9
+// ABCF
+// 1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz
+// greeting
+// ?
+// farewell

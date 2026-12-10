@@ -1,0 +1,5 @@
+func main() {
+    var n int = sprint(1);
+}
+
+// Error: line 2: cannot use value of type string as int value in variable declaration

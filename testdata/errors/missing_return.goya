@@ -1,0 +1,62 @@
+// A function with a result must end in a statement that ends it. That is checked when the program
+// is compiled, not when the end is reached.
+
+func none() int {
+}
+
+func ifWithoutElse(x int) int {
+    if x > 0 {
+        return 1
+    }
+}
+
+// Every value is covered, but without _ a switch never ends a function.
+func switchWithoutDefault(b bool) int {
+    switch b {
+    true:  return 1
+    false: return 0
+    }
+}
+
+func caseFallsOut(x int) int {
+    switch x {
+    0: return 0
+    1: println("one")
+    _: return 2
+    }
+}
+
+// The break is inside the switch, but it leaves the for.
+func breakInSwitch(x int) int {
+    for {
+        switch x {
+        0: break
+        }
+    }
+}
+
+// These end: fail, a for with no condition and no break, and a switch whose cases below _ are dead.
+func failing() int {
+    fail("no")
+}
+
+func forever() int {
+    for {
+    }
+}
+
+func deadBelowDefault(x int) int {
+    switch x {
+    _: return 0
+    1: println("dead")
+    }
+}
+
+func main() {
+}
+
+// Error: line 4: missing return
+// Error: line 7: missing return
+// Error: line 14: missing return
+// Error: line 21: missing return
+// Error: line 30: missing return

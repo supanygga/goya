@@ -1,0 +1,14 @@
+func price(cents int) string {
+    if cents < 0 {
+        fail(sprintf("price must not be negative, got %d", cents));
+    }
+    return sprintf("%d.%02d", cents / 100, cents % 100);
+}
+
+func main() {
+    println(price(150));
+    println(price(-5));
+}
+
+// fail stops the program with the user's own message at the line of the call.
+// Error: line 3: price must not be negative, got -5

@@ -1,0 +1,220 @@
+// A Forth interpreter: a stack, a dictionary of words, and a program read from stdin.
+// Run it with a program in a file: goya forth.goya < prog.fs. Here the Input block below is the file.
+//
+// Words are separated by spaces. A number goes on the stack; any other word takes its arguments from the
+// stack and leaves its results there. The words: dup drop swap over rot; + - * / mod; = < >, true is -1;
+// . prints a number, emit a character, cr a newline, ." text" the text; : name … ; defines a word, which
+// may call itself; if … else … then; limit start do … i … loop; begin … flag until. Comments: ( … ) and
+// \ to the end of the line.
+//
+// The whole program is compiled first: the jumps of if, else, loop and until get their targets once,
+// as words in the code. Then the code outside definitions runs.
+
+func main() {
+    words := []string{}
+    for !eof() {
+        words = []string{words..., tokens(readln())...}
+    }
+    names := []string{}    // the dictionary: the defined words,
+    bodies := [][]string{} // and the code of each
+    top := []string{}      // the code outside definitions, put aside while one is compiled
+    code := []string{}     // the code being compiled
+    open := []int{}        // where an if, else, do or begin waits for the word that ends it
+    defining := false
+    for k := 0; k < len(words); k = k + 1 {
+        w := words[k]
+        switch w {
+        ":":
+            if defining || k+1 == len(words) {
+                fail("':' needs a name, outside a definition")
+            }
+            k = k + 1
+            names = []string{names..., words[k]}
+            top = code; code = []string{}; defining = true
+        ";":
+            if !defining || len(open) > 0 {
+                fail("';' without ':', or before the end of an if, do or begin")
+            }
+            bodies = [][]string{bodies..., code}
+            code = top; defining = false
+        ".\"":  k = k + 1; code = []string{code..., w, words[k]}
+        "if":   code = []string{code..., "?branch", ""}; open = []int{open..., len(code) - 1}
+        "else":
+            p := last(open, w)
+            code = []string{code..., "branch", ""}
+            code[p] = sprint(len(code))
+            open[len(open)-1] = len(code) - 1
+        "then":  code[last(open, w)] = sprint(len(code)); open = open[:len(open)-1]
+        "do":    code = []string{code..., "do"}; open = []int{open..., len(code)}
+        "loop":  code = []string{code..., "loop", sprint(last(open, w))}; open = open[:len(open)-1]
+        "begin": open = []int{open..., len(code)}
+        "until": code = []string{code..., "?branch", sprint(last(open, w))}; open = open[:len(open)-1]
+        _:
+            if number(w) {
+                code = []string{code..., "lit", w}
+            } else {
+                code = []string{code..., w}
+            }
+        }
+    }
+    if defining || len(open) > 0 {
+        fail("the program ends inside a definition, if, do or begin")
+    }
+    run(code, names, bodies, []int{})
+}
+
+// run executes code on stack and returns the stack. A word is looked up when it runs, so it can call
+// itself, and a later definition of a name hides the earlier one.
+func run(code []string, names []string, bodies [][]string, stack []int) []int {
+    loops := []int{} // each running do loop: its limit, then its index
+    pc := 0
+    for pc < len(code) {
+        w := code[pc]
+        pc = pc + 1
+        n := len(stack)
+        switch w {
+        "lit":    stack = []int{stack..., atoi(code[pc])}; pc = pc + 1
+        "dup":    need(stack, 1, w); stack = []int{stack..., stack[n-1]}
+        "drop":   need(stack, 1, w); stack = stack[:n-1]
+        "swap":   need(stack, 2, w); stack = []int{stack[:n-2]..., stack[n-1], stack[n-2]}
+        "over":   need(stack, 2, w); stack = []int{stack..., stack[n-2]}
+        "rot":    need(stack, 3, w); stack = []int{stack[:n-3]..., stack[n-2], stack[n-1], stack[n-3]}
+        "+", "-", "*", "/", "mod", "=", "<", ">":
+            need(stack, 2, w); stack = []int{stack[:n-2]..., arith(w, stack[n-2], stack[n-1])}
+        ".":      need(stack, 1, w); printf("%d ", stack[n-1]); stack = stack[:n-1]
+        "emit":   need(stack, 1, w); putchar(stack[n-1]); stack = stack[:n-1]
+        "cr":     print("\n")
+        ".\"":    print(code[pc]); pc = pc + 1
+        "branch": pc = atoi(code[pc])
+        "?branch":
+            need(stack, 1, w)
+            if stack[n-1] == 0 {
+                pc = atoi(code[pc])
+            } else {
+                pc = pc + 1
+            }
+            stack = stack[:n-1]
+        "do":     need(stack, 2, w); loops = []int{loops..., stack[n-2], stack[n-1]}; stack = stack[:n-2]
+        "loop":
+            m := len(loops)
+            loops[m-1] = loops[m-1] + 1
+            if loops[m-1] < loops[m-2] {
+                pc = atoi(code[pc])
+            } else {
+                loops = loops[:m-2]; pc = pc + 1
+            }
+        "i":
+            if len(loops) == 0 {
+                fail("i outside a do loop")
+            }
+            stack = []int{stack..., loops[len(loops)-1]}
+        _:        stack = run(bodies[find(names, w)], names, bodies, stack)
+        }
+    }
+    return stack
+}
+
+func arith(w string, a int, b int) int {
+    switch w {
+    "+":   return a + b
+    "-":   return a - b
+    "*":   return a * b
+    "/":   return a / b
+    "mod": return a % b
+    "=":   return flag(a == b)
+    "<":   return flag(a < b)
+    _:     return flag(a > b)
+    }
+}
+
+func flag(b bool) int {
+    if b {
+        return -1
+    }
+    return 0
+}
+
+func need(stack []int, n int, w string) {
+    if len(stack) < n {
+        fail("stack underflow in " + w)
+    }
+}
+
+func find(names []string, w string) int {
+    for k := len(names) - 1; k >= 0; k = k - 1 {
+        if names[k] == w {
+            return k
+        }
+    }
+    fail("unknown word " + w)
+}
+
+// last is the position the innermost open if, else, do or begin waits at.
+func last(open []int, w string) int {
+    if len(open) == 0 {
+        fail(w + " without its opening word")
+    }
+    return open[len(open)-1]
+}
+
+// number: digits, with an optional '-' in front.
+func number(w string) bool {
+    start := 0
+    if w[0] == '-' {
+        start = 1
+    }
+    if start == len(w) {
+        return false
+    }
+    for i := start; i < len(w); i = i + 1 {
+        if !isdigit(w[i]) {
+            return false
+        }
+    }
+    return true
+}
+
+// tokens splits a line into words. A comment is dropped; ." keeps the text up to its closing quote as
+// the next word, spaces and all.
+func tokens(line string) []string {
+    ts := []string{}
+    i := 0
+    for i < len(line) {
+        for i < len(line) && line[i] == ' ' {
+            i = i + 1
+        }
+        start := i
+        for i < len(line) && line[i] != ' ' {
+            i = i + 1
+        }
+        w := line[start:i]
+        switch w {
+        "":     {}
+        "\\":   return ts
+        "(":    i = skip(line, i, ')')
+        ".\"":  j := skip(line, i+1, '"'); ts = []string{ts..., w, line[i+1:j-1]}; i = j
+        _:      ts = []string{ts..., w}
+        }
+    }
+    return ts
+}
+
+// skip returns the position after the first c from i on.
+func skip(line string, i int, c rune) int {
+    for i < len(line) && line[i] != c {
+        i = i + 1
+    }
+    if i >= len(line) {
+        fail(sprintf("no closing %c: %s", c, line))
+    }
+    return i + 1
+}
+
+// Input:
+// \ The squares of 1 to 5.
+// : square ( n -- n*n ) dup * ;
+// : squares ( n -- ) 1 + 1 do i square . loop cr ;
+// 5 squares
+
+// Output:
+// 1 4 9 16 25

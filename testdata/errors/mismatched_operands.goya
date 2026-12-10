@@ -1,0 +1,5 @@
+func main() {
+    println(1 + true);
+}
+
+// Error: line 2: invalid operation: mismatched types int and bool

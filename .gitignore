@@ -1,0 +1,21 @@
+# Binaries of any kind
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.test
+
+# Ours without an extension: go build in the root or in cmd/goya
+/goya
+/cmd/goya/goya
+
+# Profiles
+*.prof
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

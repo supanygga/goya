@@ -1,0 +1,7 @@
+func main() {
+    a := []int{1};
+    b := []int{1};
+    println(a == b);
+}
+
+// Error: line 4: invalid operation: operator == not defined on []int

@@ -1,0 +1,6 @@
+func main() {
+    var f func();
+    f();
+}
+
+// Error: line 3: runtime error: call of nil function

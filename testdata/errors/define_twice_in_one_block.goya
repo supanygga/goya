@@ -1,0 +1,6 @@
+func main() {
+    x := 1;
+    x := 2;
+}
+
+// Error: line 3: no new variables on left side of :=

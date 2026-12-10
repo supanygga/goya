@@ -1,0 +1,6 @@
+func main() {
+    s := "abc";
+    s[0] = "x";
+}
+
+// Error: line 3: cannot use value of type string as rune value in assignment

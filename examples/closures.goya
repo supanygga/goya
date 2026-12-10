@@ -1,0 +1,33 @@
+// A func literal captures the variables around it, not their values.
+// Like Go 1.22+, each loop iteration has its own copy of the loop variable.
+
+func makeCounter() func() int {
+    n := 0
+    return func() int {
+        n = n + 1
+        return n
+    }
+}
+
+func main() {
+    a := makeCounter()
+    b := makeCounter()
+    a()
+    a()
+    printf("%d %d\n", a(), b())
+
+    var f0 func() int
+    var f1 func() int
+    for i := 0; i < 2; i = i + 1 {
+        if i == 0 {
+            f0 = func() int { return i }
+        } else {
+            f1 = func() int { return i }
+        }
+    }
+    printf("%d %d\n", f0(), f1())
+}
+
+// Output:
+// 3 1
+// 0 1

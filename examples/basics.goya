@@ -1,0 +1,17 @@
+// Basics: a program is a set of functions; it starts at main.
+// A newline ends a statement, like in Go; see semicolons.goya.
+
+func main() {
+    println(1 + 2)
+
+    // Precedence and grouping work as in Go.
+    printf("%d %d %d %d\n", 1 + 2 * 3, (1 + 2) * 3, 10 - 3 - 2, -2 * 3)
+
+    // Integer division truncates toward zero, like Go.
+    printf("%d %d %d %d\n", 7 / 2, -7 / 2, 7 % 3, -7 % 2)
+}
+
+// Output:
+// 3
+// 7 9 5 -6
+// 3 -3 1 -1

@@ -1,0 +1,5 @@
+func main() {
+    printf(1, 2);
+}
+
+// Error: line 2: cannot use value of type int as string value in format of printf

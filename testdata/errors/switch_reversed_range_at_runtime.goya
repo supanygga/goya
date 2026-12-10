@@ -1,0 +1,11 @@
+// A range of literals is checked when the program is compiled; a range of expressions, when its case is reached.
+
+func main() {
+    lo := 5
+    switch 3 {
+    0:      println("zero")
+    lo..1:  println("never")
+    }
+}
+
+// Error: line 7: runtime error: reversed range 5..1

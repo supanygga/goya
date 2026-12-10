@@ -1,0 +1,5 @@
+func main() {
+    break;
+}
+
+// Error: line 2: break is not in a loop

@@ -1,0 +1,6 @@
+func main() {
+    println(1) println(2)
+}
+
+// Two statements on one line need a ';' between them: a newline ends a statement, a space doesn't.
+// Error: line 2: expected ';', got identifier

@@ -1,0 +1,6 @@
+func main() {
+    names := []string{"a"};
+    xs := []int{1, names...};
+}
+
+// Error: line 3: cannot spread value of type []string in []int literal

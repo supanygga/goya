@@ -1,0 +1,42 @@
+// Semicolons work like in Go: a newline ends a statement (after a name, a literal, `)`, `]`, `}`,
+// break, continue or return), so `;` is usually left out. Writing it is still valid: both styles below
+// mean the same, and can be mixed.
+//
+// Two rules follow, the same as in Go:
+//   - `{` goes on the same line as `if`, `for` or `func`;
+//   - to split an expression, a call or a literal over lines, end the line with an operator or a comma.
+
+func withSemicolons(n int) int {
+    sum := 0;
+    for i := 1; i <= n; i = i + 1 {
+        sum = sum + i;
+    };
+    return sum;
+}
+
+func without(n int) int {
+    sum := 0
+    for i := 1; i <= n; i = i + 1 {
+        sum = sum + i
+    }
+    return sum
+}
+
+func main() {
+    println(withSemicolons(4), " ", without(4))
+    x := 1; y := 2                           // two statements on one line need a ';' between them
+    if x < y { println("one line: no ';' needed before '}'") }
+
+    total := without(1) +                    // an operator at the end: the expression goes on
+        without(2) +
+        without(3)
+    printf("%d %s\n",
+        total,
+        "done",                              // a call over several lines: a trailing comma
+    )
+}
+
+// Output:
+// 10 10
+// one line: no ';' needed before '}'
+// 10 done

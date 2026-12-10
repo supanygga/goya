@@ -1,0 +1,6 @@
+func main() {
+    n := atoi("12a")
+    println(n)
+}
+
+// Error: line 2: runtime error: invalid integer "12a" in atoi

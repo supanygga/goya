@@ -1,0 +1,5 @@
+func main() {
+    println("abc);
+}
+
+// Error: line 2: string literal not terminated

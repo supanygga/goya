@@ -1,0 +1,13 @@
+func main() {
+    var a int = "one";
+    b := missing + 1;
+    println(b + true);
+    if 5 {
+    }
+}
+
+// Every type error is reported, not only the first. Line 4 has none of its own: b got no type
+// because of the error on line 3, and that isn't reported again.
+// Error: line 2: cannot use value of type string as int value in variable declaration
+// Error: line 3: undefined: missing
+// Error: line 5: non-boolean condition

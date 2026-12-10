@@ -1,0 +1,6 @@
+func main() {
+    n := 5;
+    println(n[0]);
+}
+
+// Error: line 3: invalid operation: cannot index int (only a string or a slice can)

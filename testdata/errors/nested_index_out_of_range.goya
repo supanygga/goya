@@ -1,0 +1,6 @@
+func main() {
+    grid := [][]int{[]int{1, 2}};
+    grid[0][5] = 1;
+}
+
+// Error: line 3: runtime error: index out of range [5] with length 2

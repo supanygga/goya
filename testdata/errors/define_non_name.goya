@@ -1,0 +1,5 @@
+func main() {
+    1 := 2;
+}
+
+// Error: line 2: non-name on left side of :=

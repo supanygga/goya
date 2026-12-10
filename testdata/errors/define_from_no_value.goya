@@ -1,0 +1,5 @@
+func main() {
+    x := println("a");
+}
+
+// Error: line 2: function call (no value) used as value

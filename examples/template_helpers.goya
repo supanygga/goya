@@ -1,0 +1,29 @@
+// The kind of small functions this language is for: helpers that templates call.
+// main here only demonstrates them; with Load it won't be needed.
+
+func unread(n int) string {
+    if n == 0 {
+        return "No new messages"
+    }
+    if n == 1 {
+        return "You have 1 message"
+    }
+    return sprintf("You have %d messages", n)
+}
+
+func price(cents int) string {
+    return sprintf("%d.%02d $", cents / 100, cents % 100)
+}
+
+func main() {
+    println(unread(0))
+    println(unread(1))
+    println(unread(3))
+    println(price(1250))
+}
+
+// Output:
+// No new messages
+// You have 1 message
+// You have 3 messages
+// 12.50 $

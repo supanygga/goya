@@ -1,0 +1,5 @@
+func main() {
+    printf();
+}
+
+// Error: line 2: printf needs a format string

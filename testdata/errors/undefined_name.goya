@@ -1,0 +1,5 @@
+func main() {
+    println(y);
+}
+
+// Error: line 2: undefined: y

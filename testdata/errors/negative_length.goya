@@ -1,0 +1,6 @@
+func main() {
+    n := -1;
+    s := string(n, 'x');
+}
+
+// Error: line 3: runtime error: negative length -1 in string(...)

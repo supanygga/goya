@@ -1,0 +1,5 @@
+func main() {
+    xs := []int(3, 0, 1);
+}
+
+// Error: line 2: wrong number of arguments in []int(...): have 3, want (n) or (n, x)

@@ -1,0 +1,5 @@
+func main() {
+    var s string = print("a");
+}
+
+// Error: line 2: function call (no value) used as value
